@@ -219,15 +219,37 @@ Add screenshots of the actual application and replace these placeholders with th
 | Owner dashboard | `<!-- Add screenshot path, e.g. docs/screenshots/dashboard.png -->` |
 | Product and order management | `<!-- Add screenshot path, e.g. docs/screenshots/admin-management.png -->` |
 
-## CodeZero AI development experience
+## AI Development Experience – CodeZero
 
-Complete this section with **3–5 activities you personally performed and can explain**. Replace each prompt with an accurate description; remove unused entries. These are placeholders, not claims about completed work.
+The activities below distinguish completed code changes from investigation and recommendations.
 
-1. **Activity:** [Describe a real task you asked CodeZero to help with and what you reviewed.]
-2. **Activity:** [Describe another genuine development or debugging activity and how you checked it.]
-3. **Activity:** [Describe a real testing or code-understanding activity.]
-4. **Activity (optional):** [Add another genuine activity.]
-5. **Activity (optional):** [Add another genuine activity.]
+### 1. Application architecture review — completed investigation
+
+- **Task:** Understand the existing MERN application before making changes.
+- **CodeZero assisted with:** Inspecting the client and server source, mapping React pages and routes, Express endpoints, Mongoose models, authentication flow, and configuration.
+- **What I independently verified:** I provided the local project path and GitHub repository and reviewed CodeZero's findings. I did not independently verify the deployed services.
+- **Outcome:** I received a source-based architecture and risk review. This was an investigation; it did not change application files.
+
+### 2. Dashboard reporting correction — implemented locally
+
+- **Task:** Fix the dashboard date filter and low-stock information mapping.
+- **CodeZero assisted with:** Comparing the dashboard request and response handling with the backend summary endpoint, then updating `client/src/pages/admin/Dashboard.jsx`. The client used `startDate`/`endDate` while the server expected `from`/`to`, and the low-stock fields were read from the wrong response locations.
+- **What I independently verified:** I reviewed CodeZero's completion report. The history does not record a separate browser test by me.
+- **Outcome:** The dashboard now sends the API's date parameter names and reads the low-stock list and count from the server response. The change is in the local worktree and was not reported as committed.
+
+### 3. Order and inventory reliability — investigation and recommendation
+
+- **Task:** Assess order, inventory, and sale consistency for the standalone MongoDB deployment.
+- **CodeZero assisted with:** Reviewing the order and sales controllers, product/order/sale schemas, and MongoDB connection code. The source uses conditional per-product stock decrements and best-effort compensation; the sale schema has a unique index for online sales linked to an order.
+- **What I independently verified:** I supplied the information that the deployed MongoDB service is standalone. CodeZero did not connect to or inspect the live database.
+- **Outcome:** CodeZero identified failure windows between separate writes and recommended a durable, idempotent recovery workflow without assuming transactions. This remains a recommendation, not an implemented improvement. Implementation was paused because no separate `TEST_MONGO_URI` was configured for database tests.
+
+### 4. Frontend build and lint verification — checks run
+
+- **Task:** Check the frontend after the dashboard correction.
+- **CodeZero assisted with:** Running the client build and lint commands.
+- **What I independently verified:** I reviewed the command results reported by CodeZero; I did not rerun them independently.
+- **Outcome:** The production build passed, transforming 2,291 modules. ESLint reported 8 errors across the frontend. These results describe that run only; rerun the commands to check the current checkout.
 
 ## Known limitations
 
