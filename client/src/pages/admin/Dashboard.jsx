@@ -44,17 +44,25 @@ export default function Dashboard() {
       const [summaryResponse, ordersResponse] = await Promise.all([
         api.get("/dashboard/summary", {
           params: {
-            startDate: selectedDate,
-            endDate: selectedDate
+            from: selectedDate,
+            to: selectedDate
           }
         }),
         api.get("/orders")
       ]);
 
-      const summaryData = getData(summaryResponse);
+      const dashboardData =
+        summaryResponse.data?.data || summaryResponse.data;
+      const summaryData = dashboardData?.summary || dashboardData;
       const orderData = getData(ordersResponse);
 
-      setSummary(summaryData || {});
+      setSummary({
+        ...summaryData,
+        lowStockProducts:
+          dashboardData?.lowStockProducts ??
+          summaryData?.lowStockProducts ??
+          []
+      });
       setOrders(
         Array.isArray(orderData)
           ? orderData
@@ -82,13 +90,10 @@ export default function Dashboard() {
     orders.filter((order) => order.status === "Pending").length
   );
 
-  const lowStockProducts = Array.isArray(summary.lowStockProducts)
-    ? summary.lowStockProducts
-    : [];
-
-  const lowStockCount = Array.isArray(summary.lowStockProducts)
-    ? lowStockProducts.length
-    : Number(summary.lowStockProducts || 0);
+  const lowStockProducts = summary.lowStockProducts;
+  const lowStockCount = Number(
+    summary.lowStockCount ?? lowStockProducts.length
+  );
 
   const recentOrders = [...orders]
     .sort(
